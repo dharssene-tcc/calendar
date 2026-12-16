@@ -1,0 +1,1168 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@import 'tw-animate-css';
+/* @import "tw-animate-css"; */
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --sea-ink: #173a40;
+  --sea-ink-soft: #416166;
+  --lagoon: #4fb8b2;
+  --lagoon-deep: #328f97;
+  --palm: #2f6a4a;
+  --sand: #e7f0e8;
+  --foam: #f3faf5;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --line: rgba(23, 58, 64, 0.14);
+  --inset-glint: rgba(255, 255, 255, 0.82);
+  --kicker: rgba(47, 106, 74, 0.9);
+  --bg-base: #e7f3ec;
+  --header-bg: rgba(251, 255, 248, 0.84);
+  --chip-bg: rgba(255, 255, 255, 0.8);
+  --chip-line: rgba(47, 106, 74, 0.18);
+  --link-bg-hover: rgba(255, 255, 255, 0.9);
+  --hero-a: rgba(79, 184, 178, 0.36);
+  --hero-b: rgba(47, 106, 74, 0.2);
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --sea-ink: #d7ece8;
+  --sea-ink-soft: #afcdc8;
+  --lagoon: #60d7cf;
+  --lagoon-deep: #8de5db;
+  --palm: #6ec89a;
+  --sand: #0f1a1e;
+  --foam: #101d22;
+  --surface: rgba(16, 30, 34, 0.8);
+  --surface-strong: rgba(15, 27, 31, 0.92);
+  --line: rgba(141, 229, 219, 0.18);
+  --inset-glint: rgba(194, 247, 238, 0.14);
+  --kicker: #b8efe5;
+  --bg-base: #0a1418;
+  --header-bg: rgba(10, 20, 24, 0.8);
+  --chip-bg: rgba(13, 28, 32, 0.9);
+  --chip-line: rgba(141, 229, 219, 0.24);
+  --link-bg-hover: rgba(24, 44, 49, 0.8);
+  --hero-a: rgba(96, 215, 207, 0.18);
+  --hero-b: rgba(110, 200, 154, 0.12);
+
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-heading: var(--font-sans);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--sea-ink);
+  font-family: var(--font-sans);
+  background-color: var(--bg-base);
+  background:
+    radial-gradient(1100px 620px at -8% -10%, var(--hero-a), transparent 58%),
+    radial-gradient(1050px 620px at 112% -12%, var(--hero-b), transparent 62%),
+    radial-gradient(720px 380px at 50% 115%, rgba(79, 184, 178, 0.1), transparent 68%),
+    linear-gradient(180deg, color-mix(in oklab, var(--sand) 68%, white) 0%, var(--foam) 44%, var(--bg-base) 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.28;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.8), transparent 34%),
+    radial-gradient(circle at 78% 26%, rgba(79, 184, 178, 0.2), transparent 42%),
+    radial-gradient(circle at 42% 82%, rgba(47, 106, 74, 0.14), transparent 36%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 78%);
+}
+
+a {
+  color: var(--lagoon-deep);
+  text-decoration-color: rgba(50, 143, 151, 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: #246f76;
+}
+
+code {
+  font-size: 0.9em;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--surface-strong) 82%, white 18%);
+  border-radius: 7px;
+  padding: 2px 7px;
+}
+
+pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.prose pre {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #1d2e45;
+  color: #e8efff;
+}
+
+.page-wrap {
+  width: min(1080px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.display-title {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.island-shell {
+  border: 1px solid var(--line);
+  background: linear-gradient(165deg, var(--surface-strong), var(--surface));
+  box-shadow:
+    0 1px 0 var(--inset-glint) inset,
+    0 22px 44px rgba(30, 90, 72, 0.1),
+    0 6px 18px rgba(23, 58, 64, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.feature-card {
+  background: linear-gradient(165deg, color-mix(in oklab, var(--surface-strong) 93%, white 7%), var(--surface));
+  box-shadow:
+    0 1px 0 var(--inset-glint) inset,
+    0 18px 34px rgba(30, 90, 72, 0.1),
+    0 4px 14px rgba(23, 58, 64, 0.06);
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--lagoon-deep) 35%, var(--line));
+}
+
+button,
+.island-shell,
+a {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.island-kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.69rem;
+  color: var(--kicker);
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--sea-ink-soft);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--lagoon), #7ed3bf);
+  transition: transform 170ms ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--sea-ink);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.rise-in {
+  animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: color-mix(in oklab, var(--header-bg) 84%, transparent 16%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+
+
+/* Calendar layout */
+
+.trading-calendar {
+    width: 100%;
+    min-width: 0;
+}
+
+.trading-calendar .trading-day-cell {
+    min-height: 130px;
+}
+
+.trading-calendar .fc-daygrid-day-frame {
+    position: relative;
+    min-height: 130px;
+}
+
+/* Make the custom content cover the complete date cell */
+
+/* .trading-calendar .trading-day-top {
+    position: static;
+} */
+
+.trading-calendar .trading-day-top-inner {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Hide FullCalendar's default date number.
+   We render our own date number. */
+
+/* .trading-calendar .fc-daygrid-day-number {
+    visibility: hidden;
+} */
+
+/* Custom cell content */
+
+.trading-calendar .trading-day-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.trading-calendar .trading-day-date {
+    align-self: flex-start;
+    font-size: 14px;
+}
+
+.trading-calendar .trading-day-value {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 600;
+    /* color: black */
+}
+
+/* Make today's date and value visible */
+/* .trading-calendar .fc-day-today .trading-day-date,
+.trading-calendar .fc-day-today .trading-day-value {
+    color: #000;
+} */
+
+.trading-calendar .trading-day-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.trading-calendar .trading-day-checkbox input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #666;
+  color: #111;
+}
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-top: 6px solid #8037bd;
+  padding: 0 10px 16px;
+  background: #666;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+.app-header {
+  display: flex;
+  flex: 0 0 103px;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 0 27px 0 32px;
+  background: #0c5be2;
+  color: #fff;
+}
+
+.app-header h1 {
+  margin: 0 0 5px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+  line-height: 1;
+}
+
+.app-header p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.header-info {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.app-content {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 314px minmax(0, 1fr);
+  gap: 12px;
+  padding: 0 19px 0 16px;
+  background: #0c5be2;
+}
+
+.app-sidebar {
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, #fff 82%, #ededed 100%);
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar-content {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 20px 19px 58px 13px;
+}
+
+.welcome-section {
+  flex: 0 0 auto;
+}
+
+.country-label {
+  margin: 0 0 1px;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.welcome-title {
+  margin: 0 0 11px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 21px;
+}
+
+.welcome-title span {
+  font-size: 17px;
+}
+
+.welcome-copy {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.business-unit-section {
+  flex: 0 0 auto;
+  margin-top: 62px;
+}
+
+.management-section {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+
+.management-label {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.management-label span {
+  margin-right: 3px;
+}
+
+.sidebar-select {
+  display: flex;
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 2px;
+  padding: 0 9px;
+  background: #f1f1f1;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.sidebar-select:hover,
+.sidebar-select:focus-visible {
+  background: #e9e9e9;
+}
+
+.app-main {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.app-main > .trading-calendar {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 27px 7px 17px;
+  background: #fff;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.calendar-toolbar {
+  display: grid;
+  flex: 0 0 59px;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: start;
+  padding: 1px 23px 0;
+}
+
+.calendar-nav-button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  box-sizing: border-box;
+  border: 2px solid #1261d6;
+  border-radius: 50%;
+  padding: 0;
+  background: #fff;
+  color: #1261d6;
+  cursor: pointer;
+}
+
+.calendar-nav-button:hover {
+  background: #eff5ff;
+}
+
+.calendar-title {
+  margin: 2px 0 0;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+  text-align: center;
+}
+
+.calendar-grid {
+  flex: 0 0 auto;
+  height: min(45vh, 350px);
+  max-height: min(45vh, 350px);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+}
+
+.calendar-grid .calendar-widget {
+  height: 100%;
+  width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.calendar-grid table {
+  height: 100% !important;
+  border-collapse: collapse;
+}
+
+.calendar-grid .calendar-widget * {
+  scrollbar-width: none;
+}
+
+.calendar-grid .calendar-widget *::-webkit-scrollbar {
+  display: none;
+}
+
+.calendar-grid thead tr {
+  height: clamp(24px, 4.8vh, 32px) !important;
+}
+
+.calendar-grid th {
+  height: clamp(24px, 4.8vh, 32px);
+  border: 1px solid #dedede;
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.calendar-grid .calendar-day-header,
+.calendar-grid .calendar-day-header-text {
+  color: #111 !important;
+  font-weight: 400;
+  text-transform: none !important;
+}
+
+.calendar-grid .trading-day-cell {
+  position: relative;
+  height: clamp(31px, 7.8vh, 53px) !important;
+  min-height: clamp(31px, 7.8vh, 53px) !important;
+  border: 1px solid #dedede;
+  background: #fff;
+}
+
+.calendar-grid .trading-day-top-inner {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.calendar-grid .trading-day-top-inner.is-today {
+  background: #fff;
+}
+
+.calendar-grid .trading-day-content {
+  position: absolute;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 7px 9px 5px;
+  inset: 0;
+}
+
+.calendar-grid .trading-day-date {
+  align-self: flex-start;
+  min-width: 13px;
+  height: 13px;
+  color: #164b87;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 13px;
+  text-align: center;
+}
+
+.calendar-grid .trading-day-date.is-today {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
+  min-height: 27px;
+  flex: 0 0 27px;
+  place-items: center;
+  margin: -4px 0 0 -3px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #17c5a5;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.calendar-grid .trading-day-date.is-other-month {
+  color: #666;
+}
+
+.calendar-grid .trading-day-value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.calendar-grid .trading-day-cell.other-month-cell,
+.calendar-grid .trading-day-content.is-other-month {
+  background: #eee;
+}
+
+.calendar-grid .fc-daygrid-day-number {
+  display: none;
+}
+
+.calendar-controls {
+  display: flex;
+  flex: 1 0 67px;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 0 19px 5px;
+}
+
+.calendar-actions {
+  display: grid;
+  min-height: 44px;
+  grid-template-columns: 120px 87px 124px 124px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+}
+
+.edit-value-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #111;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.edit-value-checkbox {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  margin: 0;
+  accent-color: #0c5be2;
+}
+
+.value-input {
+  width: 87px;
+  height: 44px;
+  box-sizing: border-box;
+  border: 2px solid #111;
+  border-radius: 5px;
+  background: #fff;
+  color: #111;
+  font-size: 16px;
+  text-align: center;
+}
+
+.calendar-action-button {
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-button {
+  transform: translateX(54px);
+  background: #10b78e;
+}
+
+.submit-button {
+  transform: translateX(62px);
+  background: #10b78e;
+}
+
+.calendar-action-button:hover:not(:disabled) {
+  background: #079f7b;
+}
+
+.calendar-action-button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.trading-total {
+  justify-self: end;
+  margin: 0;
+  color: #111;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.calendar-feedback {
+  min-height: 0;
+  font-size: 13px;
+}
+
+.calendar-feedback p {
+  margin: 4px 0 0;
+}
+
+@media (max-width: 900px) {
+  .app-content {
+    grid-template-columns: 250px minmax(0, 1fr);
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .sidebar-content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .calendar-controls {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .calendar-actions {
+    grid-template-columns: 120px 75px 90px 90px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .value-input {
+    width: 75px;
+  }
+
+  .reset-button,
+  .submit-button {
+    transform: none;
+  }
+
+  .calendar-action-button {
+    font-size: 14px;
+  }
+
+  .trading-total {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding: 0 8px 8px;
+  }
+
+  body {
+    height: auto;
+    overflow: auto;
+  }
+
+  .app-header {
+    flex-basis: 86px;
+    padding: 0 16px;
+  }
+
+  .app-header h1 {
+    font-size: 20px;
+  }
+
+  .app-header p {
+    font-size: 12px;
+  }
+
+  .app-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .app-sidebar {
+    flex: 0 0 auto;
+  }
+
+  .sidebar-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
+  }
+
+  .welcome-section {
+    grid-column: 1 / -1;
+  }
+
+  .welcome-copy {
+    font-size: 13px;
+  }
+
+  .business-unit-section {
+    margin-top: 0;
+  }
+
+  .management-section {
+    align-self: end;
+  }
+
+  .management-label {
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .sidebar-select {
+    font-size: 13px;
+  }
+
+  .app-main {
+    min-height: 500px;
+  }
+
+  .app-main > .trading-calendar {
+    padding: 18px 5px 12px;
+  }
+
+  .calendar-toolbar {
+    flex-basis: 52px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .calendar-title {
+    font-size: 18px;
+  }
+
+  .calendar-controls {
+    flex: 1 0 108px;
+    padding: 0 8px 4px;
+  }
+
+  .calendar-actions {
+    grid-template-columns: 1fr 76px 76px;
+    gap: 8px;
+  }
+
+  .edit-value-label {
+    font-size: 13px;
+  }
+
+  .value-input {
+    grid-column: 1;
+    grid-row: 2;
+    width: 76px;
+  }
+
+  .reset-button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .submit-button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .trading-total {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+}
+
+@media (max-height: 600px) and (min-width: 681px) {
+  .app-shell {
+    padding-bottom: 6px;
+  }
+
+  .app-header {
+    flex-basis: 76px;
+  }
+
+  .sidebar-content {
+    padding: 10px 12px;
+  }
+
+  .welcome-copy {
+    font-size: 12px;
+    line-height: 1.05;
+  }
+
+  .business-unit-section {
+    margin-top: 16px;
+  }
+
+  .management-label {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .sidebar-select {
+    height: 30px;
+    min-height: 30px;
+    font-size: 14px;
+  }
+
+  .app-main > .trading-calendar {
+    padding-top: 12px;
+    padding-bottom: 8px;
+  }
+
+  .calendar-toolbar {
+    flex-basis: 42px;
+  }
+
+  .calendar-nav-button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .calendar-title {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .calendar-grid thead tr,
+  .calendar-grid th {
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .calendar-grid .trading-day-cell {
+    height: clamp(20px, 5.5vh, 34px) !important;
+    min-height: clamp(20px, 5.5vh, 34px) !important;
+  }
+
+  .calendar-grid .trading-day-content {
+    padding: 3px 6px 2px;
+  }
+
+  .calendar-grid .trading-day-date {
+    font-size: 8px;
+    line-height: 10px;
+  }
+
+  .calendar-grid .trading-day-value {
+    font-size: 12px;
+  }
+
+  .calendar-controls {
+    flex-basis: 44px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .calendar-actions {
+    min-height: 34px;
+  }
+
+  .edit-value-checkbox {
+    width: 19px;
+    height: 19px;
+    flex-basis: 19px;
+  }
+
+  .edit-value-label,
+  .trading-total {
+    font-size: 12px;
+  }
+
+  .value-input {
+    height: 34px;
+  }
+
+  .calendar-action-button {
+    height: 30px;
+    font-size: 13px;
+  }
+}
+
