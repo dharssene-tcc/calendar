@@ -1,71 +1,66 @@
-import { InfoIcon } from "lucide-react";
-import { useEffect, useState } from "react";
 
-function getGreeting(hours: number) {
-  if (hours < 12) return "GOOD MORNING";
-  if (hours < 17) return "GOOD AFTERNOON";
-  return "GOOD EVENING";
-}
+import { useEffect, useState } from 'react'
 
 function Header() {
-  const [now, setNow] = useState<Date | null>(null);
+    const [now, setNow] = useState(() => new Date())
 
-  useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout>;
+    useEffect(() => {
+        let timeout: ReturnType<typeof setTimeout>
 
-    const scheduleNextTick = () => {
-      const current = new Date();
-      setNow(current);
-      timeout = setTimeout(
-        scheduleNextTick,
-        60_000 - (current.getTime() % 60_000),
-      );
-    };
+        const updateClock = () => {
+            setNow(new Date())
+            timeout = setTimeout(updateClock, 60_000)
+        }
 
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        clearTimeout(timeout);
-        scheduleNextTick();
-      }
-    };
+        timeout = setTimeout(
+            updateClock,
+            60_000 - (Date.now() % 60_000)
+        )
 
-    scheduleNextTick();
-    document.addEventListener("visibilitychange", handleVisibilityChange);
+        return () => clearTimeout(timeout)
+    }, [])
 
-    return () => {
-      clearTimeout(timeout);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, []);
+    const greeting =
+        now.getHours() < 12
+            ? 'GOOD MORNING'
+            : now.getHours() < 17
+                ? 'GOOD AFTERNOON'
+                : 'GOOD EVENING'
 
-  const greeting = now ? `${getGreeting(now.getHours())}, KAMALESH` : "\u00A0";
+    const date = now.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+    })
 
-  const date = now
-    ? now.toLocaleDateString("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      })
-    : "";
-  const time = now
-    ? now.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-      })
-    : "";
-  const formattedDateTime = now ? `${date} ${time}` : "\u00A0";
+    const time = now.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+    })
 
-  return (
-    <header className="flex items-center justify-between gap-4 bg-[#0c5be2] px-6 py-3 text-white">
-      <div className="min-w-0">
-        <h1 className="text-2xl font-bold">{greeting}</h1>
-        <p className="mt-1">{formattedDateTime}</p>
-      </div>
-      <InfoIcon className="size-8 shrink-0 cursor-pointer" aria-hidden="true" />
-    </header>
-  );
+    return (
+        <header className="flex h-[103px] shrink-0 items-center justify-between bg-[#0c5be2] px-[32px] text-white max-sm:h-[86px] max-sm:px-4">
+            <div>
+                <h1 className="mb-[5px] text-[29px] leading-none font-extrabold tracking-[0.1px] max-sm:text-[20px]">
+                    {greeting}, AJAYKUMAR
+                </h1>
+
+                <p className="text-base leading-[1.2] font-semibold max-sm:text-xs">
+                    {date} {time}
+                </p>
+            </div>
+
+            <button
+                className="grid size-[37px] shrink-0 place-items-center rounded-full border-[3px] border-white bg-transparent p-0 font-serif text-2xl leading-none text-white transition-colors duration-200 hover:bg-white/15"
+                type="button"
+                aria-label="Information"
+            >
+                i
+            </button>
+        </header>
+    )
 }
 
-export default Header;
+export default Header
